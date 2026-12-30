@@ -97,4 +97,4 @@ const PL=[[1,'Ask BotMaster','Say what you want in Hindi, Hinglish or English. I
 [3,'Results in plain words','Ask why a campaign worked, who to follow up and what an order cost.','results'],[3,'Poster maker','Makes an offer image from your product photo and price.'],[3,'Orders from chat','Collects items, address and payment status into a sheet you confirm.'],[3,'Owner on Telegram or WhatsApp','A morning summary, with approvals from your phone.']];
 const show=k=>{$('#plist').innerHTML=PL.filter(p=>k==='0'||p[0]==k).map(([r,t,d,g])=>`<div class="feat"><h3>${t}</h3><p>${d}</p>${g?`<button class="linky" data-go="${g}">See the screen</button>`:''}</div>`).join('')};
 pick($('#pf'),[['1','First release'],['2','Second'],['3','Later'],['0','All 12']],'1',show);show('1');
-go(location.hash.slice(1)||'ask',false);
+go(location.hash.slice(1).split(/[&?]/)[0]||'ask',false);
